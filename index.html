@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aboobakkar Twaha - Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" data-page="home">AT</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" data-page="home" class="active">Home</a></li>
+                <li><a href="#" data-page="resume">Resume</a></li>
+                <li><a href="#" data-page="biodata">Bio-data</a></li>
+                <li><a href="#" data-page="contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu">
+                <img src="public/icons/menu.svg" alt="Menu" width="24" height="24">
+            </div>
+        </div>
+    </nav>
+
+    
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="floating-circle circle-1"></div>
+            <div class="floating-circle circle-2"></div>
+            <div class="floating-circle circle-3"></div>
+            
+            <div class="hero-content">
+                <h1 class="fade-in-up">Hi, I'm <span class="name-glow">Aboobakkar Twaha ;)</span></h1>
+                <p class="fade-in-up" style="animation-delay: 0.2s;">Welcome to my personal corner of the internet! I'm passionate about creativity, learning, and building meaningful connections.</p>
+                <div class="btn-group fade-in-up" style="animation-delay: 0.4s;">
+                    <a href="#" class="btn btn-primary" data-page="resume">View Resume</a>
+                    <a href="#" class="btn btn-secondary" data-page="contact">Get in Touch</a>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Explore More</h2>
+            <div class="cards-grid">
+                <a href="#" data-page="resume" style="text-decoration: none; color: inherit;">
+                    <div class="card">
+                        <div class="card-icon" style="background-color: rgba(159, 196, 189, 0.6);"><img src="public/icons/resume.svg" alt="Resume" width="24" height="24"></div>
+                        <h3>Resume</h3>
+                        <p>Discover my education, skills, and professional achievements.</p>
+                    </div>
+                </a>
+                <a href="#" data-page="biodata" style="text-decoration: none; color: inherit;">
+                    <div class="card">
+                        <div class="card-icon" style="background-color: rgba(240, 177, 164, 0.6);"><img src="public/icons/user.svg" alt="Bio-data" width="24" height="24"></div>
+                        <h3>Bio-data</h3>
+                        <p>Learn more about my personal details, hobbies, and interests.</p>
+                    </div>
+                </a>
+                <a href="#" data-page="contact" style="text-decoration: none; color: inherit;">
+                    <div class="card">
+                        <div class="card-icon" style="background-color: rgba(252, 231, 187, 0.6);"><img src="public/icons/contact.svg" alt="Contact" width="24" height="24"></div>
+                        <h3>Contact</h3>
+                        <p>Let's connect! Feel free to reach out anytime through the contact page.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    
+    <div id="resume" class="page">
+        <section style="padding-top: 8rem;">
+            <div class="resume-header fade-in-up">
+                <h1 class="section-title">Resume</h1>
+                <p style="font-size: 1.2rem; opacity: 0.8; margin-bottom: 1.5rem;">A comprehensive overview of my professional journey</p>
+                <button class="btn btn-primary download-btn" onclick="downloadResume()">
+                    <img src="public/icons/download.svg" alt="Download" width="24" height="24"> Download Resume
+                </button>
+            </div>
+
+            
+            <div class="fade-in-up" style="margin-bottom: 4rem;">
+                <div class="section-header">
+                    <div class="section-icon" style="background-color: var(--minty);"><img src="public/icons/education.svg" alt="Education" width="24" height="24"></div>
+                    <h2 style="font-size: 2rem;">Education</h2>
+                </div>
+                <div class="education-item">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Bachelor of Computer Science</h3>
+                    <p style="color: var(--primary); font-size: 1.1rem; margin-bottom: 0.5rem;">AJ Institute of Engineering and Technology Mangalore</p>
+                    <p style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 1rem;">2020 - 2024</p>
+                    <p style="opacity: 0.8;">Graduated with honors, focusing on web development and software engineering.</p>
+                </div>
+            </div>
+
+            
+            <div class="fade-in-up" style="margin-bottom: 4rem;">
+                <div class="section-header">
+                    <div class="section-icon" style="background-color: var(--mochi);"><img src="public/icons/skills.svg" alt="Skills" width="24" height="24"></div>
+                    <h2 style="font-size: 2rem;">Skills</h2>
+                </div>
+                <div class="card">
+                    <div id="skillsContainer"></div>
+                </div>
+            </div>
+
+            
+            <div class="fade-in-up">
+                <div class="section-header">
+                    <div class="section-icon" style="background-color: var(--toffee);"><img src="public/icons/projects.svg" alt="Projects" width="24" height="24"></div>
+                    <h2 style="font-size: 2rem;">Projects</h2>
+                </div>
+                <div class="cards-grid" id="projectsContainer"></div>
+            </div>
+        </section>
+    </div>
+
+    
+    <div id="biodata" class="page">
+        <section style="padding-top: 8rem;">
+            <div class="profile-section fade-in-up">
+                <div class="profile-image-container">
+                    <img src="public/profile.jpeg" alt="Aboobakkar Twaha" class="profile-image">
+                </div>
+                <h1 class="section-title">Bio-data</h1>
+                <p style="font-size: 1.2rem; opacity: 0.8;">Getting to know me a little better</p>
+            </div>
+
+            <div class="bio-grid" id="bioContainer"></div>
+
+            <div class="about-section fade-in-up">
+                <h2><img src="public/icons/hobbies.svg" alt="About Me" width="32" height="32"> About Me</h2>
+                <p>Hi! I'm Abubakker Twaha, a Computer Science student with a strong focus on full-stack development and machine learning. I enjoy building projects that merge creativity and technology, from AI-powered web applications to data-driven solutions.</p>
+                <p>Beyond coding, I love reading, exploring new ideas, and tackling challenging problems. I'm passionate about learning continuously and applying knowledge to real-world projects that make an impact.</p>
+                <p>My goal is to develop solutions that matter and contribute meaningfully to the communities I'm part of. Let's connect and create something innovative together!</p>
+            </div>
+        </section>
+    </div>
+
+    
+    <div id="contact" class="page">
+        <section style="padding-top: 8rem;">
+            <div class="resume-header fade-in-up">
+                <h1 class="section-title">Let's Connect</h1>
+                <p style="font-size: 1.2rem; opacity: 0.8;">Feel free to reach out to me through any of the following channels</p>
+            </div>
+
+            <div class="contact-card fade-in-up">
+                <h2 style="text-align: center; font-size: 2rem; margin-bottom: 1.5rem;">Get In Touch</h2>
+                <p style="text-align: center; opacity: 0.8; margin-bottom: 2rem;">I'd love to connect with you! Choose your preferred way to reach out</p>
+                
+                <div id="contactContainer"></div>
+            </div>
+        </section>
+    </div>
+
+    
+    <div class="back-to-top" id="backToTop"><img src="public/icons/back-to-top.svg" alt="Back to top" width="24" height="24"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
